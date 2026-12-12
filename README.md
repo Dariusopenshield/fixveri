@@ -15,11 +15,13 @@ Website: https://fixveri.com (also served at https://fixveri-rho.vercel.app). Bu
 
 ## Try it in 30 seconds
 
-1. Open https://asi1.ai/ai/fixveri, or @mention the agent address below in any ASI:One chat with the Agents toggle on.
+1. Open FIXVERI in ASI:One:
+   https://asi1.ai/ai/agent1q2uzh2gfnkeauuspjdxx2er94ruadg7ptthvc055gpczg4p99z3x6hgp4j0 (or @mention that address in
+   any ASI:One chat with the Agents toggle on).
 2. Say `demo`. FIXVERI acknowledges at once and replies with the demo plan.
 3. Say `confirm`. The report arrives in the chat within seconds (8.4 s measured through the Agentverse mailbox):
    PASS 3, FAIL 2 (C3 Mobile fit, C5 Destination), each with expected vs observed values.
-4. Say `prompt C5` for a copy-ready repair prompt, then `fix demo` and `retest`: C3 and C5 come back FIXED.
+4. Say `prompt C5` for a copy-ready repair prompt, then `fix demo`, `retest` and `confirm`: C3 and C5 come back FIXED.
 
 The live agent runs the demo only. Real-site checks (`check https://...`) stay switched off until the network-isolation
 self-test passes on a release server; until then the agent says so and offers the demo.
@@ -31,7 +33,7 @@ self-test passes on a release server; until then the agent says so and offers th
 | Name | FIXVERI |
 | Address | `agent1q2uzh2gfnkeauuspjdxx2er94ruadg7ptthvc055gpczg4p99z3x6hgp4j0` |
 | Handle | `@fixveri` |
-| ASI:One | https://asi1.ai/ai/fixveri (or @mention the address in ASI:One with the Agents toggle on) |
+| ASI:One | https://asi1.ai/ai/agent1q2uzh2gfnkeauuspjdxx2er94ruadg7ptthvc055gpczg4p99z3x6hgp4j0 (ASI:One's direct link takes the agent address; `asi1.ai/ai/fixveri` answers "Agent with address fixveri not found") |
 | Agentverse profile | https://agentverse.ai/agents/details/agent1q2uzh2gfnkeauuspjdxx2er94ruadg7ptthvc055gpczg4p99z3x6hgp4j0/profile |
 | Protocol | Agent Chat Protocol (`AgentChatProtocol` 0.3.0) over an Agentverse mailbox |
 | Example prompt | `demo` |
@@ -62,9 +64,9 @@ self-test passes on a release server; until then the agent says so and offers th
 | Check | PASS when |
 |---|---|
 | C1 Reachability | the approved page returns 2xx without leaving the approved host |
-| C2 Primary content | a visible heading equals the expected heading, or contains it as a whole-word phrase |
+| C2 Primary content | a visible heading matches the expected heading, or contains it as a whole-word phrase (case and extra spaces ignored) |
 | C3 Mobile fit | at 390x844 the page has no horizontal overflow (4 px tolerance) |
-| C4 Call to action | a visible link with the exact name you gave points to the approved destination (repeats of that link are fine; a button that is not a link fails; same-name links to different places are INCONCLUSIVE) |
+| C4 Call to action | a visible link with the name you gave (case and extra spaces ignored) points to the approved destination; repeats of that link are fine; if only a button carries that name, C4 fails; same-name links to different places are INCONCLUSIVE |
 | C5 Destination | that call to action leads to a same-host page that returns 2xx (GET only) |
 
 A check that cannot be measured is **INCONCLUSIVE** or **SKIPPED**, never PASS. Job execution state (SUCCEEDED,
@@ -103,7 +105,7 @@ Requirements: Python 3.12 and [uv](https://docs.astral.sh/uv/).
 ```bash
 uv sync
 uv run python -m playwright install chromium
-uv run pytest                     # all 1,331 offline tests, real-Chromium ones included (1 POSIX-only test skips on Windows)
+uv run pytest                     # all 1,346 offline tests, real-Chromium ones included (1 POSIX-only test skips on Windows)
 uv run pytest -m browser          # only the 13 real-Chromium tests against the isolated fixture network
 uv run python -m app.main --no-agent   # API + worker on http://127.0.0.1:8000, fixture network on 127.0.0.1:8701
 ```
@@ -154,10 +156,10 @@ so that renaming the product cannot break configuration or data.
 
 * Built during the event window (from 12 Dec 2026, 03:00 UTC) in an empty repository. Prior material: two planning
   directives written before the event (no code). The product was renamed from its working name, SHIPCHECK AI, to
-  FIXVERI during the event. The code was committed once, at publication, so the git history has no intermediate
-  commits.
+  FIXVERI during the event. The code was first committed at publication, so the git history has no intermediate
+  build commits; later commits are post-publication documentation, website and test-fixture fixes.
 * AI assistance: Claude Code (Anthropic) wrote most of the code under the builder's direction. The core behaviour
-  (the five checks, the demo flow, retest, the egress proxy, the store and the chat protocol) is covered by the 1,331
+  (the five checks, the demo flow, retest, the egress proxy, the store and the chat protocol) is covered by the 1,346
   tests in `tests/`. The real-site ownership-proof fetch and the release-server isolation self-test have not been
   exercised yet, which is why real-site checks are off.
 * Third-party software: see `pyproject.toml` / `uv.lock` (FastAPI, uvicorn, Jinja2, pydantic, Playwright, httpx,

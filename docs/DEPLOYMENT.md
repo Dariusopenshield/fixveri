@@ -134,9 +134,10 @@ Do not create `app.`, `api.`, `docs.` or `status.` subdomains: nothing serves th
    `--check` only prints the agent's info; `--port` overrides the agent port (default `AGENT_PORT`, else 8001).
 3. Stop the agent and start it again without `AGENT_INSPECTOR`. The Inspector endpoints (`/connect`, `/disconnect`,
    `/messages`, `/agent_info`) exist only while `AGENT_INSPECTOR=1`, so `--check` also works only then.
-4. Publish the address: set `agent.address` and `agent.asi_one_url` in `brand.json` (the direct handle URL,
-   `https://asi1.ai/ai/<handle>`, with `agent.handle` from `brand.json`), fill in the Agent table in `README.md`, then
-   make a release build of the website and deploy it. Open the handle URL first and confirm that it reaches FIXVERI.
+4. Publish the address: set `agent.address` and `agent.asi_one_url` in `brand.json` (the direct ASI:One link,
+   `https://asi1.ai/ai/<agent address>`: ASI:One's `/ai/` route looks the value up as an address, so the handle form
+   answers "Agent with address <handle> not found"), fill in the Agent table in `README.md`, then make a release build
+   of the website and deploy it. Open the link first and confirm that it shows FIXVERI.
 
 Restarts with the same seed keep the address and the registration. A new seed means a new address: register again
 and update `brand.json`, `README.md` and the website.
