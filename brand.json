@@ -1,0 +1,56 @@
+{
+  "_comment": "Single source of brand truth (Directive 03). Customer-facing text everywhere reads from here. Internal identifiers (Python package, SHIPCHECK_* env vars, database, keychain names) are deliberately unchanged.",
+  "product_name": "FIXVERI",
+  "domain": "fixveri.com",
+  "url": "https://fixveri.com",
+  "slogan": "Find it. Fix it. Verify it.",
+  "secondary_slogan": "Build anything. Debug effortlessly. Ship confidently.",
+  "category": "Intelligent Debugging Engine",
+  "proposition": "FIXVERI transforms complex application failures into understandable problems, actionable repair instructions and independently verified results, making debugging accessible regardless of technical experience.",
+  "audience": ["Vibe coders", "Developers", "Advanced AI engineers", "Agencies", "Enterprises"],
+  "agent": {
+    "name": "FIXVERI",
+    "handle": "fixveri",
+    "address": "agent1q2uzh2gfnkeauuspjdxx2er94ruadg7ptthvc055gpczg4p99z3x6hgp4j0",
+    "asi_one_url": "https://asi1.ai/ai/fixveri",
+    "example_prompt": "demo"
+  },
+  "verification": {
+    "meta_name": "fixveri-verification",
+    "well_known_path": "/.well-known/fixveri-verification.txt"
+  },
+  "user_agent_product": "FIXVERI",
+  "colors": {
+    "midnight_950": "#050816",
+    "midnight_900": "#0A1024",
+    "midnight_800": "#111A35",
+    "surface_glass": "rgba(17, 26, 53, 0.62)",
+    "line": "#22305A",
+    "text": "#EAF2FF",
+    "text_muted": "#A9B8D6",
+    "mint": "#3DFFC5",
+    "teal": "#14C8C0",
+    "pass": "#3DFFC5",
+    "fail": "#FF6B7A",
+    "inconclusive": "#FFC861"
+  },
+  "tiers": [
+    {"id": "ONE", "name": "FIXVERI ONE", "price_gbp": "9", "price_note": "per month", "tagline": "Effortless debugging for people and vibe coders.", "status": "pilot slice built (ASI:One chat diagnostic, repair prompt, verified retest)"},
+    {"id": "DEV", "name": "FIXVERI DEV", "price_gbp": "29", "price_note": "per month", "tagline": "Professional debugging and technical diagnostics.", "status": "planned"},
+    {"id": "SUPER", "name": "FIXVERI SUPER", "price_gbp": "79", "price_note": "per month", "tagline": "Advanced engineering intelligence and automation.", "status": "planned"},
+    {"id": "ENTERPRISE", "name": "FIXVERI ENTERPRISE", "price_gbp": "499", "price_note": "from, per month", "tagline": "Organisational software quality intelligence.", "status": "planned"}
+  ],
+  "free_first_diagnostic": "proposed",
+  "pricing_disclaimer": "Prices are commercial hypotheses under test, not offers. There is no checkout and no paid subscription.",
+  "sponsors": [
+    {"name": "Fetch.ai uAgents + Agent Chat Protocol", "role": "the hireable agent and its chat protocol", "status": "active"},
+    {"name": "Agentverse", "role": "agent registration and mailbox", "status": "active"},
+    {"name": "ASI:One", "role": "conversational discovery and the full diagnostic workflow", "status": "active"},
+    {"name": "Luxor", "role": "isolated browser execution", "status": "planned"},
+    {"name": "Nebius", "role": "open-model evidence analysis", "status": "planned"},
+    {"name": "OpenAI", "role": "structured diagnostic planning", "status": "planned"},
+    {"name": "Linq", "role": "transactional notifications", "status": "planned"},
+    {"name": "Shelled AI", "role": "engineering implementation and testing", "status": "planned"},
+    {"name": "Lovable", "role": "frontend presentation", "status": "planned"}
+  ]
+}

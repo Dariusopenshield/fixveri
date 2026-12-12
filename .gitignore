@@ -1,0 +1,39 @@
+# secrets and local state (data/ holds the agent's identity seed, data/agent_seed)
+.env*
+!.env.example
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# evidence and run artifacts never go to git
+evidence/
+artifacts/
+*.png
+!docs/assets/*.png
+# the website's own brand images are source files
+!web/src/*.png
+!web/src/**/*.png
+
+# website build and scratch output, and deployment link state (account-specific ids)
+web/_review/
+web/dist/
+.vercel/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

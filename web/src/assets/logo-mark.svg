@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="fxv-mark-title">
+  <title id="fxv-mark-title">FIXVERI</title>
+  <defs>
+    <linearGradient id="fxv-mark-grad" x1="12" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3DFFC5"/>
+      <stop offset="1" stop-color="#14C8C0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fxv-mark-grad)" d="M12 8H52L44 16H20V56H12Z"/>
+  <path fill="none" stroke="url(#fxv-mark-grad)" stroke-width="8" stroke-linejoin="miter" stroke-linecap="butt" d="M16 28L32 44L52 24"/>
+</svg>

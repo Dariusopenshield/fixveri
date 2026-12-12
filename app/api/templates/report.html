@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block content %}
+<header>
+  <p class="brand">{{ product }} diagnostic report</p>
+  <p class="banner banner-{{ mode_css }}"><strong>{{ mode_label }}</strong>. {{ mode_note }}</p>
+  <h1 id="page-title">Report for <span class="url">{{ target_url }}</span></h1>
+  <p class="muted">Checked <time datetime="{{ created_iso }}">{{ created_utc }}</time>. Run time {{ elapsed }}.</p>
+</header>
+
+{% if integrity_ok %}
+<div class="integrity integrity-ok">
+  <p><strong>Evidence integrity verified (SHA-256).</strong> The stored evidence matches its manifest{% if manifest_prefix %} (<span class="url">{{ manifest_prefix }}&hellip;</span>){% endif %}, so it has not changed since it was recorded. A checksum does not prove how the evidence was collected.</p>
+</div>
+{% else %}
+<div class="integrity integrity-warn" role="alert">
+  <p><strong>Warning: evidence integrity could not be verified.</strong> The stored evidence for this report is missing or does not match its SHA-256 manifest, so it may have changed after it was recorded. Evidence images are not shown. Treat these results with caution and ask for a retest to collect fresh evidence.</p>
+</div>
+{% endif %}
+
+<section aria-labelledby="summary-title">
+  <h2 id="summary-title">Status summary</h2>
+  <ul class="counts">
+    {% for count in counts %}
+    <li class="count"><span class="badge badge-{{ count.css }}">{{ count.label }}</span> <span class="count-value">{{ count.value }}</span></li>
+    {% endfor %}
+  </ul>
+  <p class="muted">Each check has its own result. {{ product }} does not combine them into a single score.</p>
+  {% if run_notice %}
+  <p><strong>{{ run_notice }}</strong></p>
+  {% endif %}
+  {% if start_here %}
+  <p><strong>Start here:</strong> <a href="#{{ start_here.anchor }}">{{ start_here.label }}</a> is {{ start_here.status }}.{% if start_here.summary %} {{ start_here.summary }}{% endif %}</p>
+  {% else %}
+  <p>{{ start_message }}</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="checks-title">
+  <h2 id="checks-title">Checks</h2>
+  {% for card in cards %}
+  <article class="card card-{{ card.css }}" id="{{ card.anchor }}" aria-labelledby="{{ card.anchor }}-title">
+    <div class="card-head">
+      <h3 id="{{ card.anchor }}-title">{{ card.check_id }} {{ card.title }}</h3>
+      <p class="badge badge-{{ card.css }}"><span class="visually-hidden">Status: </span>{{ card.status }}</p>
+    </div>
+    <p>{{ card.summary }}</p>
+    <dl class="pairs">
+      <dt>Expected</dt>
+      <dd>{{ card.expected }}</dd>
+      <dt>Observed</dt>
+      <dd>{{ card.observed }}</dd>
+      {% if card.impact %}
+      <dt>Impact</dt>
+      <dd>{{ card.impact }}</dd>
+      {% endif %}
+      {% if card.uncertainty %}
+      <dt>Uncertainty</dt>
+      <dd>{{ card.uncertainty }}</dd>
+      {% endif %}
+    </dl>
+    {% if card.steps %}
+    <p><strong>What to check</strong></p>
+    <ol>
+      {% for step in card.steps %}
+      <li>{{ step }}</li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+    {% if card.repair_prompt %}
+    <div class="prompt">
+      <label for="{{ card.anchor }}-prompt">Copy-ready repair prompt. Select all the text in this box and copy it into your AI coding tool, or send it to your developer.</label>
+      <textarea id="{{ card.anchor }}-prompt" readonly rows="12" spellcheck="false">{{ card.repair_prompt }}</textarea>
+    </div>
+    {% endif %}
+    {% if card.retest_condition %}
+    <p class="muted"><strong>Retest when:</strong> {{ card.retest_condition }}</p>
+    {% endif %}
+    <details>
+      <summary>Technical details for {{ card.check_id }}</summary>
+      <dl class="pairs">
+        <dt>Reason code</dt>
+        <dd><code>{{ card.reason_code }}</code></dd>
+        <dt>Evidence ids</dt>
+        <dd>{% for item in card.evidence %}{% if item.anchor %}<a href="#{{ item.anchor }}"><code>{{ item.id }}</code></a>{% else %}<code>{{ item.id }}</code>{% endif %}{% if not loop.last %}, {% endif %}{% else %}None recorded{% endfor %}</dd>
+        <dt>Evaluated</dt>
+        <dd><time datetime="{{ card.evaluated_iso }}">{{ card.evaluated_utc }}</time>, took {{ card.duration }}</dd>
+        <dt>Evaluator version</dt>
+        <dd><code>{{ card.evaluator_version }}</code></dd>
+        <dt>Scope fingerprint</dt>
+        <dd><code>{{ card.scope_fingerprint }}</code></dd>
+        <dt>Guidance</dt>
+        <dd>{{ card.guidance }}</dd>
+        {% if card.limitations %}
+        <dt>Limitations</dt>
+        <dd>{{ card.limitations|join("; ") }}</dd>
+        {% endif %}
+      </dl>
+    </details>
+  </article>
+  {% else %}
+  <p>No check results were recorded for this run.</p>
+  {% endfor %}
+</section>
+
+{% if comparison_rows %}
+<section aria-labelledby="comparison-title">
+  <h2 id="comparison-title">Before and after</h2>
+  {% if retest_of %}
+  <p>This retest is compared with the earlier report <code>{{ retest_of }}</code>.</p>
+  {% endif %}
+  <div class="table-wrap" role="region" aria-labelledby="comparison-title" tabindex="0">
+    <table>
+      <caption>Each check, before and after the fix</caption>
+      <thead>
+        <tr><th scope="col">Check</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Result</th><th scope="col">Why</th></tr>
+      </thead>
+      <tbody>
+        {% for row in comparison_rows %}
+        <tr>
+          <th scope="row">{{ row.label }}</th>
+          <td>{{ row.before }}</td>
+          <td>{{ row.after }}</td>
+          <td><strong>{{ row.result }}</strong>{% if row.note %} <span class="muted">({{ row.note }})</span>{% endif %}</td>
+          <td>{{ row.reason }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p>{{ fixed_rule }}</p>
+</section>
+{% endif %}
+
+<section aria-labelledby="evidence-title">
+  <h2 id="evidence-title">Evidence</h2>
+  {% if not integrity_ok %}
+  <p>Evidence images are hidden because their integrity could not be verified.</p>
+  {% elif images %}
+  {% for image in images %}
+  <figure id="{{ image.anchor }}">
+    <img src="{{ image.url }}" alt="{{ image.alt }}" loading="lazy" decoding="async">
+    <figcaption>{{ image.caption }}</figcaption>
+  </figure>
+  {% endfor %}
+  {% else %}
+  <p>No evidence images are available for this report.</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="limitations-title">
+  <h2 id="limitations-title">Limitations</h2>
+  <ul>
+    {% for item in limitations %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% if catalogue_text %}
+<section aria-labelledby="catalogue-title">
+  <h2 id="catalogue-title">About the checks</h2>
+  <div class="prewrap">{{ catalogue_text }}</div>
+</section>
+{% endif %}
+
+<section aria-labelledby="next-title">
+  <h2 id="next-title">Next steps</h2>
+  {% if has_fail %}
+  <p>Fix the first failing check (its repair prompt is above), deploy the change, then ask the {{ product }} agent in ASI:One to <strong>retest</strong>. The retest compares each check with this report.</p>
+  {% else %}
+  <p>Ask the {{ product }} agent in ASI:One to <strong>retest</strong> whenever you change this page.</p>
+  {% endif %}
+  <p>{{ fixed_rule }}</p>
+</section>
+{% endblock %}
+
+{% block footer %}
+<footer class="site-footer">
+  <dl class="pairs">
+    <dt>Report</dt>
+    <dd><code>{{ report_id }}</code></dd>
+    <dt>Job</dt>
+    <dd><code>{{ job_id }}</code>, run state {{ job_state }}</dd>
+    {% if retest_of %}
+    <dt>Retest of</dt>
+    <dd><code>{{ retest_of }}</code></dd>
+    {% endif %}
+    <dt>Created</dt>
+    <dd><time datetime="{{ created_iso }}">{{ created_utc }}</time></dd>
+    <dt>Versions</dt>
+    <dd>app <code>{{ versions.app }}</code>, evaluator <code>{{ versions.evaluator }}</code>, runner <code>{{ versions.runner }}</code>, report schema <code>{{ versions.schema }}</code></dd>
+    <dt>Scope fingerprint</dt>
+    <dd><code>{{ scope_fingerprint }}</code></dd>
+  </dl>
+  <p class="muted">Models suggest. Deterministic code decides. Evidence proves.</p>
+</footer>
+{% endblock %}

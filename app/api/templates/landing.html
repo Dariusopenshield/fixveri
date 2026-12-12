@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIXVERI: Find it. Fix it. Verify it.</title>
+<meta name="description" content="Hire FIXVERI in ASI:One: five read-only, owner-authorised browser checks with plain-English results, a repair prompt and a verified retest.">
+<style>
+  :root { --bg:#f7f7f4; --fg:#16181d; --muted:#4b5160; --card:#ffffff; --line:#d9dbe1; --accent:#1d4ed8; --pass:#166534; --fail:#b91c1c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111317; --fg:#eceef2; --muted:#b4b9c4; --card:#1a1d23; --line:#2e333d; --accent:#8db4ff; --pass:#4ade80; --fail:#f87171; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; background:var(--bg); color:var(--fg); }
+  a { color: var(--accent); }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; background:var(--card); padding:.5rem; }
+  main { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .eyebrow { font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem; color:var(--muted); }
+  h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height:1.1; margin:.4rem 0 1rem; letter-spacing:-.02em; }
+  h2 { font-size:1.35rem; margin:2.6rem 0 .8rem; }
+  .lead { font-size:1.2rem; color:var(--muted); max-width: 40em; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.25rem; }
+  .grid { display:grid; gap:.8rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .cta { display:inline-block; margin-top:1rem; padding:.8rem 1.1rem; border-radius:10px; background:var(--accent); color:#fff; text-decoration:none; font-weight:650; }
+  @media (prefers-color-scheme: dark) { .cta { color:#0b1020; } }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size:.92em; background:color-mix(in srgb, var(--line) 45%, transparent); padding:.1em .35em; border-radius:6px; word-break: break-all; }
+  ol li, ul li { margin:.35rem 0; }
+  table { width:100%; border-collapse: collapse; font-size:.95rem; }
+  th, td { text-align:left; padding:.55rem .5rem; border-bottom:1px solid var(--line); vertical-align: top; }
+  .tag { font-size:.78rem; font-weight:700; padding:.1rem .45rem; border-radius:999px; border:1px solid var(--line); white-space:nowrap; }
+  .ok { color:var(--pass); } .no { color:var(--fail); }
+  footer { margin-top:3rem; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<main id="content">
+  <p class="eyebrow">FIXVERI · Intelligent Debugging Engine · Fetch.ai agent · ASI:One</p>
+  <h1>Hire your first AI test customer before your first real customer arrives.</h1>
+  <p class="lead">You can build an app in an afternoon. FIXVERI checks whether a first visitor can actually use it: it opens your page in an isolated browser, runs five read-only checks, explains anything broken in plain English, hands you a repair prompt for your coding tool, and re-tests after your fix.</p>
+  <a class="cta" href="https://asi1.ai/">Open ASI:One and say "demo" to FIXVERI</a>
+  <p>Agent address: <code>{{AGENT_ADDRESS}}</code><br>Real-website checks on this server: <strong>{{LIVE_MODE}}</strong></p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Tell it what should work</strong>: the page, its main heading, and the button or link that matters.</li>
+    <li><strong>Prove you own the site</strong>: a one-line meta tag or a small file. A public address is not permission.</li>
+    <li><strong>Five checks run</strong> in a fresh, network-confined browser. No forms submitted, no sign-ups, no payments.</li>
+    <li><strong>Plain-English results</strong>: what was expected, what actually happened, and what is still unknown.</li>
+    <li><strong>One useful next step</strong>: a copy-ready repair prompt for Claude Code, Codex, Cursor or any coding tool.</li>
+    <li><strong>Verified retest</strong>: the same checks again, compared before vs after. A fix only counts as fixed when a FAIL becomes a PASS.</li>
+  </ol>
+
+  <h2>The five checks</h2>
+  <div class="grid">
+    <div class="card"><strong>C1 Reachability</strong><br>The approved page answers successfully.</div>
+    <div class="card"><strong>C2 Primary content</strong><br>Your main heading is visibly there.</div>
+    <div class="card"><strong>C3 Mobile fit</strong><br>No sideways scrolling on a 390&nbsp;px phone screen.</div>
+    <div class="card"><strong>C4 Call to action</strong><br>One visible link with your exact text.</div>
+    <div class="card"><strong>C5 Destination</strong><br>That link leads to a working page (read-only).</div>
+  </div>
+
+  <h2>What it deliberately does not do</h2>
+  <ul>
+    <li class="no">No form submissions, logins, purchases or changes to your site.</li>
+    <li class="no">No checks of sites whose owner has not proved control.</li>
+    <li class="no">No claims of full QA, security, accessibility or legal compliance: these are five narrow checks.</li>
+    <li class="no">No automatic code changes: you stay in control of your codebase.</li>
+  </ul>
+
+  <h2>Roadmap: one engine, four layers</h2>
+  <table>
+    <thead><tr><th scope="col">Layer</th><th scope="col">For</th><th scope="col">Indicative price</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><td>ONE</td><td>People, founders, vibe coders</td><td>£9/mo (hypothesis)</td><td><span class="tag ok">Pilot slice available</span></td></tr>
+      <tr><td>DEV</td><td>Developers, freelancers, small teams</td><td>£29/mo (hypothesis)</td><td><span class="tag">Planned</span></td></tr>
+      <tr><td>SUPER</td><td>Advanced developers, AI engineers, agencies</td><td>£79/mo (hypothesis)</td><td><span class="tag">Planned</span></td></tr>
+      <tr><td>ENTERPRISE</td><td>Software companies and organisations</td><td>£499+/mo (hypothesis)</td><td><span class="tag">Planned</span></td></tr>
+    </tbody>
+  </table>
+  <p>Prices are hypotheses under test, not offers. Nothing is on sale and there is no checkout.</p>
+
+  <footer>
+    Built for Merry Shipmas 2026 (Fetch.ai challenge: “Get your agent hired”). Evidence is private to the site owner and deleted after the retention period.
+  </footer>
+</main>
+</body>
+</html>

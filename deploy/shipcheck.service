@@ -1,0 +1,28 @@
+[Unit]
+Description=SHIPCHECK AI (Fetch.ai agent + job worker + HTTP API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=shipcheck
+Group=shipcheck
+WorkingDirectory=/opt/shipcheck
+EnvironmentFile=/etc/shipcheck/shipcheck.env
+# The firewall must be in place BEFORE anything can start a browser ("+" = run as root).
+ExecStartPre=+/opt/shipcheck/deploy/egress-firewall.sh
+ExecStart=/opt/shipcheck/.venv/bin/python -m app.main --api-host 127.0.0.1 --api-port 8000
+Restart=always
+RestartSec=3
+KillMode=control-group
+TimeoutStopSec=20
+# Hardening that stays compatible with sudo to the runner user (NoNewPrivileges must stay off).
+ProtectSystem=full
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

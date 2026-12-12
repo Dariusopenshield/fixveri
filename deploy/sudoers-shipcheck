@@ -1,0 +1,4 @@
+# /etc/sudoers.d/shipcheck (mode 0440). The service may start the confined browser entry point and
+# kill the confined user's processes. Nothing else, and never as root.
+Defaults:shipcheck !requiretty
+shipcheck ALL=(shipcheck-runner) NOPASSWD: /opt/shipcheck/deploy/runner-exec, /usr/bin/pkill -KILL -u shipcheck-runner

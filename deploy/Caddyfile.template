@@ -1,0 +1,13 @@
+# Rendered by deploy/install_app.sh with the public host name (automatic Let's Encrypt HTTPS).
+{$SHIPCHECK_HOST} {
+	encode gzip
+	# Report tokens travel in the query string: never write access logs.
+	log {
+		output discard
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:8000
+}

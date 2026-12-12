@@ -1,0 +1,15 @@
+#!/bin/sh
+# Entry point that the service user may run as the confined browser user (see deploy/sudoers-shipcheck).
+# Invoked as: sudo -n -u shipcheck-runner /opt/shipcheck/deploy/runner-exec <python> -m <module>
+# Only two fixed modules may run, always with the fixed interpreter; anything else is refused.
+set -eu
+[ "$#" -eq 3 ] && [ "$2" = "-m" ] || { echo "runner-exec: refused" >&2; exit 64; }
+case "$3" in
+  app.worker.browser_job|app.worker.egress_probe) ;;
+  *) echo "runner-exec: refused module" >&2; exit 64 ;;
+esac
+cd /opt/shipcheck
+export PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONIOENCODING=utf-8
+exec /opt/shipcheck/.venv/bin/python -m "$3"

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="fxv-mono-title">
+  <title id="fxv-mono-title">FIXVERI</title>
+  <path fill="currentColor" d="M12 8H52L44 16H20V56H12Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="miter" stroke-linecap="butt" d="M16 28L32 44L52 24"/>
+</svg>
