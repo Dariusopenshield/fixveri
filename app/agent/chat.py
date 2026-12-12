@@ -15,7 +15,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from app.brand import PRODUCT, SLOGAN, VERIFICATION_META
+from app.brand import AGENT_HANDLE, PRODUCT, SLOGAN, VERIFICATION_META
 from app.domain.catalogue import render_catalogue_text
 from app.domain.models import (
     ALL_CHECKS,
@@ -39,6 +39,23 @@ from app.storage.repo import AdmissionRejected
 URL_RE = re.compile(r"https?://[^\s<>\"'`]+", re.IGNORECASE)
 CHECK_RE = re.compile(r"\bc\s*([1-5])\b", re.IGNORECASE)
 QUOTED_RE = re.compile(r"[\"“”']([^\"“”']{1,200})[\"“”']")
+# ASI:One delivers the @mention that addressed this agent inside the message text ("@agent1q... demo",
+# "@fixveri demo"). A mention of an agent address or of our own handle, standing as its own word, carries
+# no meaning for a command, so it is removed before parsing. Mentions inside URLs or emails are not words.
+MENTION_RE = re.compile(
+    r"(?<!\S)@(?:agent1[0-9a-z]{20,}" + (r"|" + re.escape(AGENT_HANDLE) if AGENT_HANDLE else "") + r")(?![\w-])[\s,:;]*",
+    re.IGNORECASE,
+)
+
+
+def strip_mentions(text: str) -> str:
+    """Remove @mentions of agent addresses and of this agent's handle; any other text is returned unchanged."""
+    if "@" not in text:
+        return text
+    stripped = MENTION_RE.sub(" ", text)
+    if stripped == text:
+        return text
+    return re.sub(r"[ \t]{2,}", " ", stripped).strip()
 
 HELP = f"""**{PRODUCT}**: {SLOGAN}
 
@@ -87,7 +104,7 @@ class ChatEngine:
             owner = self.svc.owner_for(principal)
             state = self.store.get_conversation(principal)
             try:
-                replies = self._dispatch(owner, state, (text or "").strip(), msg_id)
+                replies = self._dispatch(owner, state, strip_mentions((text or "").strip()), msg_id)
             except ServiceError as exc:
                 replies = [exc.message]
             self.store.put_conversation(principal, state, now=self.clock())
