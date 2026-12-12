@@ -18,7 +18,7 @@ event app's confirmation and the emailed receipt prove a submission.
 | Agentverse profile URL | https://agentverse.ai/agents/details/agent1q2uzh2gfnkeauuspjdxx2er94ruadg7ptthvc055gpczg4p99z3x6hgp4j0/profile | READY: page title "FIXVERI (@fixveri) \| Agentverse" |
 | ASI:One shared-chat URL | asi1.ai: open the demo chat, search icon in the left sidebar, "Share chat" | PENDING: a real demo conversation in ASI:One |
 | Live website | https://fixveri.com (Vercel; domain verified 12 Dec 14:32 GMT; checked in a real browser: HTTP 200, valid TLS, 0 console errors, 0 CSP violations, no horizontal overflow; https://www.fixveri.com answers 308 to it; also served at https://fixveri-rho.vercel.app) | READY |
-| Repository URL | https://github.com/Dariusopenshield/fixveri (public, default branch `fixveri-v1`; README lists the agent name, address and badges) | READY: a fresh clone installs with `uv sync --frozen`, passes `ruff check app tests fixtures` and 1,345 tests (1 POSIX-only skip on Windows) and builds the site |
+| Repository URL | https://github.com/Dariusopenshield/fixveri (public, default branch `fixveri-v1`; README lists the agent name, address and badges) | READY: a fresh clone installs with `uv sync --frozen`, passes `ruff check app tests fixtures` and 1,350 tests (1 POSIX-only skip on Windows) and builds the site |
 | Write-up | the repository README and https://fixveri.com | READY |
 | Demo video (3-5 min) | shows the agent's primary task inside ASI:One | PENDING: record after registration (script in `docs/DEMO_SCRIPT.md`) |
 
@@ -41,7 +41,7 @@ The challenge requires an immediate acknowledgement and a response under 20 s.
 
 Built during the event window (from 12 Dec 2026, 03:00 UTC) in an empty repository; the code was first committed at
 publication, and later commits are documentation, website and test-fixture fixes. Prior material: two planning directives written before the event (no code). AI tools: Claude Code
-(Anthropic) wrote most of the code under the builder's direction; the core behaviour is covered by 1,346 automated
+(Anthropic) wrote most of the code under the builder's direction; the core behaviour is covered by 1,351 automated
 tests in the repository, while the real-site ownership-proof fetch and the release-server isolation self-test are not
 exercised yet (real-site checks are off in the pilot). Third-party software: FastAPI, uvicorn, Jinja2, pydantic,
 Playwright, httpx and Fetch.ai uAgents (all permissive licences; `uv run pip-licenses` lists them). The product was
@@ -53,7 +53,7 @@ renamed during the event from its working name, SHIPCHECK AI, to FIXVERI.
 |---|---|---|
 | Fetch.ai uAgents + Agent Chat Protocol | the FIXVERI agent and its chat protocol | ACTIVE |
 | Agentverse | mailbox registration and the agent profile | ACTIVE (registered, mailbox, handle `@fixveri`) |
-| ASI:One | where users hire and talk to FIXVERI | ACTIVE: a real ASI:One chat reached FIXVERI on 12 Dec 2026 at 14:39 and it replied there; ASI:One puts the @mention into the message text, which the agent strips before parsing since 14:46 |
+| ASI:One | where users hire and talk to FIXVERI | ACTIVE: a real ASI:One chat reached FIXVERI on 12 Dec 2026 at 14:39 and it replied there; ASI:One puts the @mention into the message text, which the agent strips before parsing since 14:46. From 14:46 ASI:One's receiving endpoint refused 15 replies to one ASI:One user with `429 Rate limit exceeded` (none before); since 15:02 a refused reply is retried in order with backoff (about 50 s) instead of being lost |
 | Luxor, Nebius, OpenAI, Linq, Shelled AI, Lovable | not used in this build | NOT USED (shown as "planned" on the website) |
 
 ## London hub, Saturday 12 Dec (host guidance)

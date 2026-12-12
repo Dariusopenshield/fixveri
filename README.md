@@ -105,7 +105,7 @@ Requirements: Python 3.12 and [uv](https://docs.astral.sh/uv/).
 ```bash
 uv sync
 uv run python -m playwright install chromium
-uv run pytest                     # all 1,346 offline tests, real-Chromium ones included (1 POSIX-only test skips on Windows)
+uv run pytest                     # all 1,351 offline tests, real-Chromium ones included (1 POSIX-only test skips on Windows)
 uv run pytest -m browser          # only the 13 real-Chromium tests against the isolated fixture network
 uv run python -m app.main --no-agent   # API + worker on http://127.0.0.1:8000, fixture network on 127.0.0.1:8701
 ```
@@ -159,7 +159,7 @@ so that renaming the product cannot break configuration or data.
   FIXVERI during the event. The code was first committed at publication, so the git history has no intermediate
   build commits; later commits are post-publication documentation, website and test-fixture fixes.
 * AI assistance: Claude Code (Anthropic) wrote most of the code under the builder's direction. The core behaviour
-  (the five checks, the demo flow, retest, the egress proxy, the store and the chat protocol) is covered by the 1,346
+  (the five checks, the demo flow, retest, the egress proxy, the store and the chat protocol) is covered by the 1,351
   tests in `tests/`. The real-site ownership-proof fetch and the release-server isolation self-test have not been
   exercised yet, which is why real-site checks are off.
 * Third-party software: see `pyproject.toml` / `uv.lock` (FastAPI, uvicorn, Jinja2, pydantic, Playwright, httpx,
