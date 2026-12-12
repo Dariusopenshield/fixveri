@@ -18,8 +18,9 @@ Website: https://fixveri.com (also served at https://fixveri-rho.vercel.app). Bu
 1. Open FIXVERI in ASI:One:
    https://asi1.ai/ai/agent1q2uzh2gfnkeauuspjdxx2er94ruadg7ptthvc055gpczg4p99z3x6hgp4j0 (or @mention that address in
    any ASI:One chat with the Agents toggle on).
-2. Say `demo`. FIXVERI acknowledges at once and replies with the demo plan.
-3. Say `confirm`. The report arrives in the chat within seconds (8.4 s measured through the Agentverse mailbox):
+2. Say `demo`. FIXVERI acknowledges and replies with the demo plan.
+3. Say `confirm`. The report arrives in the chat within seconds (8.4 s measured with a test agent; if ASI:One refuses
+   a reply, FIXVERI retries it for up to about 2 minutes):
    PASS 3, FAIL 2 (C3 Mobile fit, C5 Destination), each with expected vs observed values.
 4. Say `prompt C5` for a copy-ready repair prompt, then `fix demo`, `retest` and `confirm`: C3 and C5 come back FIXED.
 
@@ -43,7 +44,7 @@ self-test passes on a release server; until then the agent says so and offers th
 | Feature | How FIXVERI uses it | Where |
 |---|---|---|
 | uAgents + Agent Chat Protocol 0.3.0 | every conversation; the protocol manifest is published | `app/agent/main.py` |
-| ChatAcknowledgement | sent for each message before any work starts | `app/agent/main.py` |
+| ChatAcknowledgement | sent for each message before any work starts; skipped while that user's replies wait for a retry after ASI:One refused one | `app/agent/main.py` |
 | Agentverse mailbox + Almanac | registered as a mailbox agent; Almanac status `active` | `app/agent/register.py` |
 | ASI:One | where users find and talk to FIXVERI (handle `@fixveri`) | the URL above |
 | Payment Protocol, multi-agent collaboration, interactive cards | not used in this build | - |
@@ -105,7 +106,7 @@ Requirements: Python 3.12 and [uv](https://docs.astral.sh/uv/).
 ```bash
 uv sync
 uv run python -m playwright install chromium
-uv run pytest                     # all 1,351 offline tests, real-Chromium ones included (1 POSIX-only test skips on Windows)
+uv run pytest                     # all 1,369 offline tests, real-Chromium ones included (1 POSIX-only test skips on Windows)
 uv run pytest -m browser          # only the 13 real-Chromium tests against the isolated fixture network
 uv run python -m app.main --no-agent   # API + worker on http://127.0.0.1:8000, fixture network on 127.0.0.1:8701
 ```
@@ -157,9 +158,11 @@ so that renaming the product cannot break configuration or data.
 * Built during the event window (from 12 Dec 2026, 03:00 UTC) in an empty repository. Prior material: two planning
   directives written before the event (no code). The product was renamed from its working name, SHIPCHECK AI, to
   FIXVERI during the event. The code was first committed at publication, so the git history has no intermediate
-  build commits; later commits are post-publication documentation, website and test-fixture fixes.
+  build commits; later commits are post-publication documentation, website and test-fixture fixes, plus two agent
+  fixes found in live ASI:One use (accepting a message that carries an @mention, and retrying replies ASI:One
+  refuses).
 * AI assistance: Claude Code (Anthropic) wrote most of the code under the builder's direction. The core behaviour
-  (the five checks, the demo flow, retest, the egress proxy, the store and the chat protocol) is covered by the 1,351
+  (the five checks, the demo flow, retest, the egress proxy, the store and the chat protocol) is covered by the 1,369
   tests in `tests/`. The real-site ownership-proof fetch and the release-server isolation self-test have not been
   exercised yet, which is why real-site checks are off.
 * Third-party software: see `pyproject.toml` / `uv.lock` (FastAPI, uvicorn, Jinja2, pydantic, Playwright, httpx,

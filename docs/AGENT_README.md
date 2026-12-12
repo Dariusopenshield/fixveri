@@ -15,8 +15,9 @@ Source: https://github.com/Dariusopenshield/fixveri
 
 > **demo**, then **confirm**
 
-That runs the complete journey on a safe synthetic shop with two planted problems. The report arrives in the chat
-within seconds (PASS 3, FAIL 2: C3 Mobile fit and C5 Destination). Then say **prompt C5** for the repair prompt,
+That runs the complete journey on a safe synthetic shop with two planted problems. The report usually arrives in the
+chat within seconds (PASS 3, FAIL 2: C3 Mobile fit and C5 Destination); if ASI:One refuses a reply, FIXVERI retries
+it for up to about 2 minutes. Then say **prompt C5** for the repair prompt,
 then **fix demo**, **retest** and **confirm**: C3 and C5 come back FIXED.
 
 This pilot agent runs the demo only: real-site checks stay switched off until the network-isolation self-test passes

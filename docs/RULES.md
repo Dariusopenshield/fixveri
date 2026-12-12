@@ -97,7 +97,8 @@ project chosen by the judge.
 ## Corrections from the adversarial verification
 
 * Refuted: "in every official example the acknowledgement is the first action". Some examples log or store state
-  first. FIXVERI acknowledges first anyway (stricter).
+  first. FIXVERI acknowledges first anyway (stricter), except while that user's replies wait for a retry after
+  ASI:One refused one: then the acknowledgement is skipped, because it would take the slot the waiting reply needs.
 * Refuted in part: Luxor appears in the Builder Rules and prize table, but not on the homepage or the /challenges brief.
 * Unverifiable inference: links and keys must keep working through 24 Dec 12:00 UTC. This follows from the judging
   window, so we keep everything live until results day.
