@@ -8,14 +8,19 @@ isolated browser, runs five read-only checks, explains any failure in plain Engl
 prompt for your coding tool (Claude Code, Codex, Cursor, Lovable, anything that takes a prompt), and re-tests after
 your fix with a before/after comparison.
 
-Website: https://fixveri.com
+Website: https://fixveri.com (also https://fixveri-rho.vercel.app)
+Source: https://github.com/Dariusopenshield/fixveri
 
-## Try it in one message
+## Try it
 
-> **demo**
+> **demo**, then **confirm**
 
-That runs the complete journey on a safe synthetic shop with two planted problems:
-report, then repair prompt, then **fix demo**, then **retest**, which shows C3 and C5 as FIXED.
+That runs the complete journey on a safe synthetic shop with two planted problems. The report arrives in the chat
+within seconds (PASS 3, FAIL 2: C3 Mobile fit and C5 Destination). Then say **prompt C5** for the repair prompt,
+**fix demo**, and **retest**, which shows C3 and C5 as FIXED.
+
+This pilot agent runs the demo only: real-site checks stay switched off until the network-isolation self-test passes
+on a release server.
 
 ## The five checks
 
@@ -24,7 +29,7 @@ report, then repair prompt, then **fix demo**, then **retest**, which shows C3 a
 | C1 Reachability | the approved page answers successfully |
 | C2 Primary content | the main heading you named is visibly there |
 | C3 Mobile fit | no sideways scrolling on a 390 px phone screen |
-| C4 Call to action | exactly one visible link with the text you named |
+| C4 Call to action | a visible link with the text you named goes to the destination you approved |
 | C5 Destination | that link leads to a working page (read-only, never clicked through forms) |
 
 Results are PASS, FAIL, INCONCLUSIVE or SKIPPED. A check that could not be measured is never reported as a pass.
@@ -47,6 +52,7 @@ Results are PASS, FAIL, INCONCLUSIVE or SKIPPED. A check that could not be measu
 ## Example prompts
 
 * "demo"
-* "Check https://my-startup.com: the heading is 'Ship faster' and the 'Sign up' button should go to /signup"
+* "Check https://my-startup.com: the heading is 'Ship faster' and the 'Sign up' link should go to /signup" (once
+  real-site checks are switched on)
 * "prompt C3"
 * "retest"

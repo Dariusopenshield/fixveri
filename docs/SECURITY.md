@@ -1,14 +1,14 @@
 # SECURITY
 
-SHIPCHECK drives a real browser against websites on a user's behalf, so the main risks are unauthorised scanning,
+FIXVERI drives a real browser against websites on a user's behalf, so the main risks are unauthorised scanning,
 server-side request forgery (SSRF), browser compromise, data leakage and runaway spend. Each threat below maps to
-a control and to the test that proves it. Status words: VERIFIED (a test or measurement exists), PARTIAL, PLANNED.
+a control and to the test or file that backs it; gaps are named in the row.
 
 ## Threats and controls
 
 | Threat | Control | Evidence |
 |---|---|---|
-| Checking a site the requester does not own | LIVE scopes start PENDING_PROOF; activation needs a `fixveri-verification` meta tag or `/.well-known/fixveri-verification.txt` matching a 24-byte random token (only its SHA-256 is stored), fetched through the egress proxy, compared in constant time; proof TTL 48 h, scope TTL 14 days, revocable | `tests/unit/test_store.py`, `tests/unit/test_brand.py` |
+| Checking a site the requester does not own | LIVE scopes start PENDING_PROOF; activation needs a `fixveri-verification` meta tag or `/.well-known/fixveri-verification.txt` matching a 24-byte random token (only its SHA-256 is stored), fetched through the egress proxy, compared in constant time; proof TTL 48 h, scope TTL 14 days, revocable | `tests/unit/test_store.py`, `tests/unit/test_brand.py` (scope states and token handling); the live proof fetch is not exercised yet because real-site mode is off |
 | SSRF to private, loopback or metadata addresses | URL policy refuses IP literals, special-use names and non-HTTPS live targets; the per-job proxy resolves DNS itself, refuses any non-public IP, pins the resolved IP, allows only approved hosts and caps requests and bytes | `tests/unit/test_urlpolicy.py`, `tests/unit/test_egress_proxy.py`, `tests/integration/test_browser_boundary.py` |
 | Browser bypassing the proxy | Chromium gets `--proxy-server` with `<-loopback>` bypass (even loopback goes through the proxy), QUIC and non-proxied WebRTC UDP disabled; on the server the browser runs as `shipcheck-runner`, whose packets are rejected by iptables (IPv4 and IPv6) except TCP to 127.0.0.2:3129; real-site mode stays off unless a probe running as that user fails to reach 1.1.1.1, 8.8.8.8, 9.9.9.9 and 2606:4700:4700::1111 | `app/worker/runner.py::egress_self_test`, `deploy/egress-firewall.sh`; the server self-test has not been run yet (no release host), so real-site mode is off |
 | Side effects on the target site | Route interception aborts every non-GET/HEAD request and off-scope main-frame navigation; no form filling, clicking through, downloads, pop-ups or service workers; the proxy forwards only GET/HEAD for plain HTTP | `tests/integration/test_browser_boundary.py` (fixture request log shows no POST) |
@@ -30,7 +30,8 @@ a control and to the test that proves it. Status words: VERIFIED (a test or meas
     signing. Exploiting it needs precise timing of many signatures by the agent's key; our signatures are spread
     out by mailbox polling and network jitter. If the agent key were ever suspected exposed, we would rotate the
     seed (new address).
-* Licences: all 88 installed packages are permissive (MIT, Apache-2.0, BSD, PSF, MPL-2.0); there is no GPL.
+* Licences: the installed packages use permissive licences (MIT, Apache-2.0, BSD, PSF, MPL-2.0) and none is GPL;
+  `uv run pip-licenses` lists them.
 
 ## Known limitations
 

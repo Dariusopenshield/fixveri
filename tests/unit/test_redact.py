@@ -101,7 +101,7 @@ def test_email_masked() -> None:
 
 @pytest.mark.parametrize(
     "raw",
-    ["call 07946 095 812 today", "call +44 (0)20 7946 0958 today", "call 123456789 today", "call 555.123.4567.8 today"],
+    ["call 07700 900 812 today", "call +44 (0)20 7946 0958 today", "call 123456789 today", "call 555.123.4567.8 today"],
 )
 def test_phone_like_nine_plus_digits_masked(raw: str) -> None:
     assert redact_text(raw) == f"call {NUMBER} today"

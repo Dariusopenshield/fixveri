@@ -53,7 +53,7 @@ Directive 01's alternative, **£2.99 per completed check**, is kept as a paralle
 ## Illustrative scenarios (invented inputs, not customers or forecasts)
 
 * **ROI example**: 8 h/month at £40/h, 50% *assumed* reduction, £29 plan, £0 extra gives 4 h recovered,
-  £160 time value, £131 net and about 452% illustrative ROI. Not a measured SHIPCHECK saving, cash gain or
+  £160 time value, £131 net and about 452% illustrative ROI. Not a measured FIXVERI saving, cash gain or
   guarantee; recovered time is only a benefit if it is redeployed productively.
 * **Revenue scenario**: 1,000 ONE x £9 + 300 DEV x £29 + 50 SUPER x £79 + 5 ENTERPRISE x £499 gives £24,145 MRR
   and a £289,740 annualised run-rate, before costs, discounts, churn, taxes and fees.

@@ -10,8 +10,19 @@ it opens the page in an isolated browser, runs five read-only checks, explains w
 English, gives you a copy-ready repair prompt for your own coding tool, and re-tests after your fix with a
 before/after comparison.
 
-Website: [fixveri.com](https://fixveri.com). Built for **Merry Shipmas 2026** (NERDCONF x Fetch.ai), Fetch.ai
-challenge **"Get your agent hired"**.
+Website: https://fixveri.com (also served at https://fixveri-rho.vercel.app). Built for **Merry Shipmas 2026**
+(NERDCONF x Fetch.ai), Fetch.ai challenge **"Get your agent hired"**.
+
+## Try it in 30 seconds
+
+1. Open https://asi1.ai/ai/fixveri, or @mention the agent address below in any ASI:One chat with the Agents toggle on.
+2. Say `demo`. FIXVERI acknowledges at once and replies with the demo plan.
+3. Say `confirm`. The report arrives in the chat within seconds (8.4 s measured through the Agentverse mailbox):
+   PASS 3, FAIL 2 (C3 Mobile fit, C5 Destination), each with expected vs observed values.
+4. Say `prompt C5` for a copy-ready repair prompt, then `fix demo` and `retest`: C3 and C5 come back FIXED.
+
+The live agent runs the demo only. Real-site checks (`check https://...`) stay switched off until the network-isolation
+self-test passes on a release server; until then the agent says so and offers the demo.
 
 ## Agent
 
@@ -25,9 +36,20 @@ challenge **"Get your agent hired"**.
 | Protocol | Agent Chat Protocol (`AgentChatProtocol` 0.3.0) over an Agentverse mailbox |
 | Example prompt | `demo` |
 
+## Fetch.ai integration
+
+| Feature | How FIXVERI uses it | Where |
+|---|---|---|
+| uAgents + Agent Chat Protocol 0.3.0 | every conversation; the protocol manifest is published | `app/agent/main.py` |
+| ChatAcknowledgement | sent for each message before any work starts | `app/agent/main.py` |
+| Agentverse mailbox + Almanac | registered as a mailbox agent; Almanac status `active` | `app/agent/register.py` |
+| ASI:One | where users find and talk to FIXVERI (handle `@fixveri`) | the URL above |
+| Payment Protocol, multi-agent collaboration, interactive cards | not used in this build | - |
+
 ## What happens in one conversation
 
-1. **demo** (or **check https://your-site.com** for your own site, after an ownership proof)
+1. **demo** (or **check https://your-site.com** for your own site, after an ownership proof, once real-site checks are
+   switched on; see the safety model)
 2. **confirm**: a job enters a durable queue; a worker runs it in a fresh, network-confined browser
 3. The agent posts the report into the chat: PASS, FAIL, INCONCLUSIVE or SKIPPED per check, each with expected vs
    observed values
@@ -40,9 +62,9 @@ challenge **"Get your agent hired"**.
 | Check | PASS when |
 |---|---|
 | C1 Reachability | the approved page returns 2xx without leaving the approved host |
-| C2 Primary content | the expected heading is a visible heading on the page |
+| C2 Primary content | a visible heading equals the expected heading, or contains it as a whole-word phrase |
 | C3 Mobile fit | at 390x844 the page has no horizontal overflow (4 px tolerance) |
-| C4 Call to action | exactly one visible link or button has the exact name you gave |
+| C4 Call to action | a visible link with the exact name you gave points to the approved destination (repeats of that link are fine; a button that is not a link fails; same-name links to different places are INCONCLUSIVE) |
 | C5 Destination | that call to action leads to a same-host page that returns 2xx (GET only) |
 
 A check that cannot be measured is **INCONCLUSIVE** or **SKIPPED**, never PASS. Job execution state (SUCCEEDED,
@@ -54,9 +76,10 @@ PARTIAL, FAILED, CANCELLED) is reported separately from the site's results.
   `/.well-known/fixveri-verification.txt`, fetched through the egress proxy. A public URL is not permission.
 * **Per-job egress proxy**: only the approved host; public IPs only (no private, loopback or metadata addresses); DNS
   pinned; GET and HEAD only for plain HTTP; request cap.
-* **Browser confinement**: no forms, downloads, pop-ups, service workers or non-GET requests. On the server the browser
-  runs as a separate OS user whose packets are rejected unless they go to the proxy. Real-site checks switch on only
-  if a runtime self-test proves that direct connections fail; otherwise only the demo runs.
+* **Browser confinement**: no forms, downloads, pop-ups, service workers or non-GET requests. On a Linux release
+  server (scripts in `deploy/`, not provisioned yet) the browser runs as a separate OS user whose packets are rejected
+  unless they go to the proxy. Real-site checks switch on only if a runtime self-test proves that direct connections
+  fail; otherwise only the demo runs. The live pilot agent runs the demo only.
 * **Private evidence**: structured observations, plus screenshots only with consent. Evidence is SHA-256-hashed into
   a manifest, checked again before display, served only through signed owner-bound links, and deleted after 7 days
   or on request (**delete report**, **delete my data**).
@@ -80,10 +103,12 @@ Requirements: Python 3.12 and [uv](https://docs.astral.sh/uv/).
 ```bash
 uv sync
 uv run python -m playwright install chromium
-uv run pytest -q                  # unit tests
-uv run pytest -q -m browser       # real-Chromium tests against the isolated fixture network
-uv run python -m app.main --no-agent   # API + worker + fixture network on http://127.0.0.1:8000
+uv run pytest                     # all 1,331 offline tests, real-Chromium ones included (1 POSIX-only test skips on Windows)
+uv run pytest -m browser          # only the 13 real-Chromium tests against the isolated fixture network
+uv run python -m app.main --no-agent   # API + worker on http://127.0.0.1:8000, fixture network on 127.0.0.1:8701
 ```
+
+Ports already in use? `--api-port 8110` moves the API and `SHIPCHECK_FIXTURE_PORT=8711` moves the fixture network.
 
 Run the agent:
 
@@ -129,9 +154,12 @@ so that renaming the product cannot break configuration or data.
 
 * Built during the event window (from 12 Dec 2026, 03:00 UTC) in an empty repository. Prior material: two planning
   directives written before the event (no code). The product was renamed from its working name, SHIPCHECK AI, to
-  FIXVERI during the event.
-* AI assistance: Claude Code (Anthropic) wrote most of the code under the builder's direction. All behaviour is
-  verified by the tests in `tests/`.
+  FIXVERI during the event. The code was committed once, at publication, so the git history has no intermediate
+  commits.
+* AI assistance: Claude Code (Anthropic) wrote most of the code under the builder's direction. The core behaviour
+  (the five checks, the demo flow, retest, the egress proxy, the store and the chat protocol) is covered by the 1,331
+  tests in `tests/`. The real-site ownership-proof fetch and the release-server isolation self-test have not been
+  exercised yet, which is why real-site checks are off.
 * Third-party software: see `pyproject.toml` / `uv.lock` (FastAPI, uvicorn, Jinja2, pydantic, Playwright, httpx,
   uAgents).
 * Licence: not yet chosen; all rights reserved until one is added. The self-hosted fonts in `web/src/assets/fonts`

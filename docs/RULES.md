@@ -1,6 +1,6 @@
 # RULES: verified competition matrix (Gate 0)
 
-Researched 2026-12-12 by four independent researchers (rules, Fetch.ai challenge, uAgents SDK, sponsors). Every
+Researched 2026-12-12 by four AI research agents (Claude Code; rules, Fetch.ai challenge, uAgents SDK, sponsors). Every
 claim was re-opened by an adversarial verifier on the official page: **301 of 307 confirmed, 5 refuted, 1
 unverifiable** (per domain: 64/65, 74/76, 84/84, 79/82). The refuted and unverifiable claims are corrected at the
 end of this file. Quotes were captured through a summarising fetch tool (about 125 characters each), so spot-check
@@ -85,11 +85,11 @@ The global deadline (Sun 20 Dec 07:59 UTC) is unchanged; 18:00 only closes the r
 
 ## Optional Power-Ups (choose up to 2)
 
-| Power-Up | Prize | Qualifying proof (verified) | Status for SHIPCHECK |
+| Power-Up | Prize | Qualifying proof (verified) | Status for FIXVERI |
 |---|---|---|---|
-| Nebius, "Run it on open models" | USD 1,000 / 500 Token Factory credits | real user-facing hot path; public repo with server-side calls to `https://api.tokenfactory.nebius.com/v1` and `NEBIUS_MODEL_ID` from env; live, non-hardcoded badge with model, latency in ms and tokens/s; real token usage on Token Factory. No voucher: the builder pays, and onboarding needs a card. 7 models retire on 2026-12-21 (during judging) | PLANNED: needs the founder's Token Factory key |
-| Luxor Agent Cloud, "Give your agent a computer" | USD 400 | "a public repo or live link that shows real Luxor Sandbox execution inside your product"; paid, USD 100 credit after adding a card, restricted network until a purchase | CANDIDATE: needs the founder's card and key |
-| Shelled AI, "Build with Shelled" | USD 700 | proof of real Shelled-built work (share link, commit or screenshot) plus 3 private feedback notes; honest use only | CANDIDATE: needs the founder's Shelled session |
+| Nebius, "Run it on open models" | USD 1,000 / 500 Token Factory credits | real user-facing hot path; public repo with server-side calls to `https://api.tokenfactory.nebius.com/v1` and `NEBIUS_MODEL_ID` from env; live, non-hardcoded badge with model, latency in ms and tokens/s; real token usage on Token Factory. No voucher: the builder pays, and onboarding needs a card. 7 models retire on 2026-12-21 (during judging) | PLANNED: not used in this build (needs a Token Factory key) |
+| Luxor Agent Cloud, "Give your agent a computer" | USD 400 | "a public repo or live link that shows real Luxor Sandbox execution inside your product"; paid, USD 100 credit after adding a card, restricted network until a purchase | CANDIDATE: not used in this build (needs a paid account) |
+| Shelled AI, "Build with Shelled" | USD 700 | proof of real Shelled-built work (share link, commit or screenshot) plus 3 private feedback notes; honest use only | CANDIDATE: not used in this build |
 
 Lovable, OpenAI and Founder Institute are sponsors, not Power-Ups. The Founder Institute mentorship goes to one submitted
 project chosen by the judge.
@@ -97,7 +97,7 @@ project chosen by the judge.
 ## Corrections from the adversarial verification
 
 * Refuted: "in every official example the acknowledgement is the first action". Some examples log or store state
-  first. SHIPCHECK acknowledges first anyway (stricter).
+  first. FIXVERI acknowledges first anyway (stricter).
 * Refuted in part: Luxor appears in the Builder Rules and prize table, but not on the homepage or the /challenges brief.
 * Unverifiable inference: links and keys must keep working through 24 Dec 12:00 UTC. This follows from the judging
   window, so we keep everything live until results day.
